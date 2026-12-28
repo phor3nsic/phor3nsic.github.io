@@ -105,6 +105,22 @@
       }
     },
     {
+      "id": "bbot-948",
+      "title": "Shodan Favicon Module discussion",
+      "category": "mention",
+      "publisher": "Black Lantern Security",
+      "url": "https://github.com/blacklanternsecurity/bbot/discussions/948",
+      "published_on": "2024-05-27",
+      "verified_on": "2026-12-28",
+      "summary": "Sh4d0wHunt3rX recommends favicon_hash_shodan after seeing Orwa's conference talk.",
+      "evidence_url": "https://github.com/blacklanternsecurity/bbot/discussions/948",
+      "tags": [
+        "Open source",
+        "NahamCon"
+      ],
+      "location": null
+    },
+    {
       "id": "nuclei-template-7656",
       "title": "GeoServer template correction",
       "category": "research",
@@ -132,6 +148,22 @@
       "evidence_url": "https://github.com/IceWhaleTech/CasaOS/issues/930",
       "tags": [
         "Responsible disclosure"
+      ],
+      "location": null
+    },
+    {
+      "id": "pentesterland-ssrf",
+      "title": "Another vision for SSRF · write-up directory",
+      "category": "mention",
+      "publisher": "Pentester Land",
+      "url": "https://pentester.land/writeups/",
+      "published_on": "2022-09-15",
+      "verified_on": "2026-12-28",
+      "summary": "The directory data credits phor3nsic (@phor3nsic_br) and records the article's inclusion on September 15, 2022.",
+      "evidence_url": "https://pentester.land/writeups.json",
+      "tags": [
+        "SSRF",
+        "Editorial directory"
       ],
       "location": null
     },
@@ -320,6 +352,54 @@
       }
     },
     {
+      "id": "salesforce-2024",
+      "title": "2024 Bug Bounty Researchers",
+      "category": "recognition",
+      "publisher": "Salesforce",
+      "url": "https://security.salesforce.com/security-research-contributors/",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The official 2024 researcher acknowledgments list ph0r3nsic.",
+      "evidence_url": "https://security.salesforce.com/security-research-contributors/",
+      "tags": [
+        "Bug bounty",
+        "2024"
+      ],
+      "location": null
+    },
+    {
+      "id": "rengine-2021",
+      "title": "Stored XSS researcher acknowledgment",
+      "category": "recognition",
+      "publisher": "reNgine",
+      "url": "https://github.com/yogeshojha/rengine/security",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The 2021 security history credits Walleson Moura for a stored XSS report.",
+      "evidence_url": "https://github.com/yogeshojha/rengine/security",
+      "tags": [
+        "XSS",
+        "2021"
+      ],
+      "location": null
+    },
+    {
+      "id": "proenima-cheatsheet",
+      "title": "Web Attack Cheat Sheet",
+      "category": "mention",
+      "publisher": "ProEnima",
+      "url": "https://github.com/ProEnima/Web-Attack-cheat-Sheet-for-ethical-hacking",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The README links to favicon_hash_shodan as a reconnaissance resource.",
+      "evidence_url": "https://github.com/ProEnima/Web-Attack-cheat-Sheet-for-ethical-hacking",
+      "tags": [
+        "Open source",
+        "Tool reference"
+      ],
+      "location": null
+    },
+    {
       "id": "nickguitar-nasa-research-citation",
       "title": "GeoServer research cited in a NASA write-up",
       "category": "mention",
@@ -333,6 +413,22 @@
         "Research citation",
         "GeoServer",
         "CVE-2021-40822"
+      ],
+      "location": null
+    },
+    {
+      "id": "nahamcon-2024",
+      "title": "Shodan & WAF Evasion Techniques",
+      "category": "mention",
+      "publisher": "NahamCon",
+      "url": "https://www.youtube.com/watch?v=wH6FEvmyo4A",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "A third-party BBOT discussion attributes its recommendation of favicon_hash_shodan to Orwa's NahamCon talk. Exact video timestamp not independently verified.",
+      "evidence_url": "https://github.com/blacklanternsecurity/bbot/discussions/948",
+      "tags": [
+        "Conference",
+        "Open source"
       ],
       "location": null
     },
@@ -358,6 +454,70 @@
         "lon": -122.42,
         "source_url": "https://www.mozilla.org/en-US/contact/spaces/"
       }
+    },
+    {
+      "id": "hify-geoserver",
+      "title": "GeoServer research coverage",
+      "category": "mention",
+      "publisher": "HIFY Radar",
+      "url": "https://hify.ai/radar/en/published-chain-turns-geoserver-xxe-into-root-shell",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "Threat intelligence aggregation references my personal website and public research post.",
+      "evidence_url": "https://hify.ai/radar/en/published-chain-turns-geoserver-xxe-into-root-shell",
+      "tags": [
+        "GeoServer",
+        "Aggregation"
+      ],
+      "location": null
+    },
+    {
+      "id": "comcast-hall-of-fame",
+      "title": "Comcast Xfinity Bug Bounty Hall of Fame",
+      "category": "recognition",
+      "publisher": "Comcast Xfinity · Bugcrowd",
+      "url": "https://bugcrowd.com/engagements/comcast-mbb/hall_of_fames",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The public leaderboard lists phor3nsic with 180 points in the consulted snapshot.",
+      "evidence_url": "https://bugcrowd.com/engagements/comcast-mbb/hall_of_fames",
+      "tags": [
+        "Bug bounty",
+        "Hall of fame"
+      ],
+      "location": null
+    },
+    {
+      "id": "classcentral-nahamcon",
+      "title": "Shodan and WAF Evasion Techniques",
+      "category": "mention",
+      "publisher": "Class Central",
+      "url": "https://www.classcentral.com/course/youtube-nahamcon2024-shodan-waf-evasion-techniques-atgodfatherorwa-293799",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The course catalog explicitly names favicon_hash_shodan in its description of the NahamCon talk.",
+      "evidence_url": "https://www.classcentral.com/course/youtube-nahamcon2024-shodan-waf-evasion-techniques-atgodfatherorwa-293799",
+      "tags": [
+        "Educational catalog",
+        "Open source"
+      ],
+      "location": null
+    },
+    {
+      "id": "bugbounty-wiki-ssrf",
+      "title": "Another vision for SSRF · educational summary",
+      "category": "mention",
+      "publisher": "BugBounty.wiki",
+      "url": "https://bugbounty.wiki/r/writeups-another-vision-for-ssrf",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "An AI-assisted educational summary attributes and links to my original article.",
+      "evidence_url": "https://bugbounty.wiki/r/writeups-another-vision-for-ssrf",
+      "tags": [
+        "SSRF",
+        "Automated summary"
+      ],
+      "location": null
     }
   ]
 }
