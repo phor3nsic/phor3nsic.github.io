@@ -1,0 +1,11 @@
+# Instruções para acrescentar à tarefa de pesquisa existente
+
+Pesquise referências públicas a Walleson Moura, @ph0r3nsic, phor3nsic e às pesquisas atribuídas a ele, incluindo publicações, citações independentes, registros CVE, agradecimentos, indicações, premiações e hall of fame. Use também os títulos e identificadores do acervo existente em `phor3nsic/phor3nsic.github.io`, arquivo `_data/references.json`, para encontrar novas citações.
+
+Abra e confira a fonte original de cada resultado. Inclua apenas correspondências confirmadas com o pesquisador ou suas pesquisas. Diferencie indicação de premiação, crédito individual de reconhecimento de equipe e publicação própria de citação independente. Não afirme reconhecimento sem evidência pública e não inclua homônimos. Esta tarefa trata do registro e da atribuição da pesquisa; não precisa coletar código de exploração ou instruções técnicas de ataque.
+
+Entregue os registros novos ou corrigidos no formato de lote JSON descrito em `docs/references.md` do repositório. Cada registro precisa ter `id`, `title`, `category`, `publisher`, `url`, `published_on`, `verified_on`, `summary`, `evidence_url`, `tags` e `location`. Preserve IDs já existentes. Use inglês no título e no resumo, datas reais em `YYYY-MM-DD`, `published_on: null` quando a data for desconhecida e `location: null` quando a localização da fonte não puder ser confirmada. A localização, quando presente, precisa de uma URL que a sustente. Não estime a localização da fonte pela nacionalidade do pesquisador, idioma, domínio ou organização afetada.
+
+Não duplique uma URL já cadastrada na mesma categoria. Prefira a URL canônica original, sem parâmetros de rastreamento. Não exclua registros antigos. Se nenhum registro novo ou corrigido for encontrado, retorne `{"entries": []}` e informe que não houve novidades.
+
+Se este ambiente já tiver acesso de escrita e suporte para enviar eventos autenticados ao GitHub, envie o lote pelo evento `references-found` ao repositório `phor3nsic/phor3nsic.github.io`, usando `client_payload: {"entries": [...]}`. Confirme separadamente o envio do evento e o resultado do workflow; o recebimento do evento sozinho não comprova que o site foi atualizado. Se o ambiente não tiver essa capacidade, entregue o lote JSON para importação pelo workflow. Não afirme ter publicado sem verificar o resultado.

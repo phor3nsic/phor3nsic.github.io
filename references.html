@@ -1,0 +1,108 @@
+---
+layout: default
+title: "References & recognition"
+permalink: /references/
+description: "An interactive atlas of Walleson Moura's research, public records, citations, and recognition. Follow every reference back to its source."
+---
+{% assign records = site.data.references.entries | sort: 'published_on' | reverse %}
+{% assign cves = records | where: 'category', 'cve' %}
+{% assign recognition = records | where: 'category', 'recognition' %}
+<div class="page-shell references-page" data-references data-records-url="{{ '/assets/data/references.json' | relative_url }}">
+  <header class="references-hero" data-reveal>
+    <div>
+      <p class="eyebrow">[ RESEARCH / PUBLIC RECORD ]</p>
+      <h1>Research leaves<br><span>a trace.</span></h1>
+      <p>A living atlas of discoveries, citations, and recognition.<br>Different places. A shared thread of curiosity.</p>
+    </div>
+    <dl class="reference-stats" aria-label="Archive statistics">
+      <div><dt>Public records</dt><dd>{% if records.size < 10 %}0{% endif %}{{ records.size }}</dd></div>
+      <div><dt>CVEs</dt><dd>{% if cves.size < 10 %}0{% endif %}{{ cves.size }}</dd></div>
+      <div><dt>Recognitions</dt><dd>{% if recognition.size < 10 %}0{% endif %}{{ recognition.size }}</dd></div>
+    </dl>
+  </header>
+
+  <section class="reference-atlas" aria-label="Interactive reference atlas">
+    <header class="atlas-topline">
+      <span><i class="signal-square" aria-hidden="true"></i> THE REFERENCE ATLAS</span>
+      <span>WALLESON MOURA <b>//</b> PH0R3NSIC</span>
+    </header>
+    <div class="atlas-layout">
+      <div class="atlas-map">
+        <div class="globe-viewport" data-globe-viewport>
+          <span class="globe-corner globe-corner-tl" aria-hidden="true"></span>
+          <span class="globe-corner globe-corner-br" aria-hidden="true"></span>
+          <p class="globe-loading" data-globe-loading>Loading the atlas…</p>
+          <canvas class="pixel-globe" data-globe data-land-url="{{ '/assets/data/globe-land.json' | relative_url }}" tabindex="0" role="img" aria-label="Pixel globe. Drag or use arrow keys to rotate. Use the country buttons to explore references." aria-describedby="globe-help"></canvas>
+          <div class="globe-markers" data-globe-markers></div>
+          <span class="globe-coordinate" data-globe-coordinate aria-hidden="true">015° N / 025° W</span>
+          <span class="globe-axis" aria-hidden="true">Y ↑<br>└ X</span>
+        </div>
+        <div class="globe-toolbar" data-reference-controls hidden>
+          <p id="globe-help">Drag to rotate <span>·</span> Select a signal</p>
+          <div class="globe-tools" aria-label="Globe controls">
+            <button type="button" data-globe-zoom="-1" aria-label="Zoom out">−</button>
+            <button type="button" data-globe-zoom="1" aria-label="Zoom in">+</button>
+            <button type="button" data-globe-pause aria-pressed="false">Pause</button>
+            <button type="button" data-globe-reset aria-label="Reset globe view">↺</button>
+          </div>
+        </div>
+        <noscript><p class="globe-fallback">The interactive globe needs JavaScript. Every reference is available in the archive below.</p></noscript>
+      </div>
+      <aside class="atlas-detail" aria-label="Selected source">
+        <p class="section-index">[ SIGNAL / <span data-signal-code>WORLD</span> ]</p>
+        <h2 data-signal-title>Small discoveries.<br>Long echoes.</h2>
+        <p class="signal-description" data-signal-description>Follow the signals around the globe. Every point connects to a public record of the work.</p>
+        <div class="signal-record" data-signal-record hidden>
+          <span data-signal-category></span>
+          <h3 data-signal-record-title></h3>
+          <a data-signal-link target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="atlas-legend">
+          <span><i class="legend-dot" aria-hidden="true"></i> Published reference</span>
+          <span><i class="legend-dot is-selected" aria-hidden="true"></i> Selected location</span>
+        </div>
+        <p class="atlas-location-note">Points mark the location of the source or publishing organization.</p>
+      </aside>
+    </div>
+    <div class="atlas-bottomline">
+      <div class="country-filters" data-country-filters aria-label="Filter by source location" hidden></div>
+      <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Map: Natural Earth ↗</a>
+    </div>
+  </section>
+
+  <section class="reference-archive" aria-labelledby="references-heading">
+    <header class="reference-archive-head">
+      <div><p class="section-index">[ THE PAPER TRAIL ]</p><h2 id="references-heading">References &amp; recognition<span>.</span></h2></div>
+      <p>Last updated <time datetime="{{ site.data.references.updated_on }}">{{ site.data.references.updated_on | date: '%d.%m.%Y' }}</time></p>
+    </header>
+    <div class="reference-controls" data-reference-controls hidden>
+      <div class="reference-types" role="group" aria-label="Filter by reference type">
+        <button type="button" data-category="all" aria-pressed="true">All records</button>
+        <button type="button" data-category="cve" aria-pressed="false">CVEs</button>
+        <button type="button" data-category="recognition" aria-pressed="false">Recognition</button>
+        <button type="button" data-category="mention" aria-pressed="false">Mentions</button>
+        <button type="button" data-category="research" aria-pressed="false">Research</button>
+      </div>
+      <label class="reference-search"><span class="sr-only">Search references</span><span aria-hidden="true">⌕</span><input type="search" data-reference-search placeholder="Search the archive…" autocomplete="off"></label>
+    </div>
+    <div class="reference-results-line" data-reference-controls hidden>
+      <p data-reference-count role="status" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" data-reference-clear hidden>Clear filters <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="reference-list" data-reference-list>
+      {% for record in records %}
+      <article class="reference-card" data-reference-id="{{ record.id | escape }}" data-category="{{ record.category | escape }}" data-country="{{ record.location.country_code | escape }}">
+        <div class="reference-card-meta">
+          <span class="reference-badge" data-type="{{ record.category | escape }}">{% case record.category %}{% when 'cve' %}CVE record{% when 'recognition' %}Recognition{% when 'mention' %}Mention{% else %}Research{% endcase %}</span>
+          {% if record.published_on %}<time datetime="{{ record.published_on }}">{{ record.published_on | date: '%d.%m.%Y' }}</time>{% else %}<span>Publication date unavailable</span>{% endif %}
+        </div>
+        <h3><a href="{{ record.url | escape }}" target="_blank" rel="noopener noreferrer">{{ record.title | escape }} <span aria-hidden="true">↗</span></a></h3>
+        <p>{{ record.summary | escape }}</p>
+        <div class="reference-card-footer"><span>{{ record.publisher | escape }}{% if record.location %}<span class="reference-source-country"> / {{ record.location.country | escape }}</span>{% endif %}</span><a href="{{ record.evidence_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="View evidence for {{ record.title | escape }}">Evidence ↗</a></div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="reference-empty" data-reference-empty hidden><span aria-hidden="true">[ ∅ ]</span><h3>No signals here yet.</h3><p>Try another search, category, or source location.</p><button class="button" type="button" data-reference-clear>Reset filters ↺</button></div>
+    {% if records.size == 0 %}<p class="archive-note">The first references will appear here as the archive grows.</p>{% endif %}
+  </section>
+</div>

@@ -48,6 +48,7 @@ description: "Meet Walleson Moura (@ph0r3nsic) — hacker, husband, father of th
           <li>CVE-2021-40822</li>
         </ul>
         <p>I also hold the <a href="https://credentials.offsec.com/1c693535-a186-43ed-a296-edf11c3dfbdb#acc.51fUApQw" target="_blank" rel="noopener">OSWE — Offensive Security Web Expert ↗</a> certification.</p>
+        <a class="button" href="{{ '/references/' | relative_url }}">Explore references &amp; recognition <span aria-hidden="true">↗</span></a>
       </section>
 
       <section data-reveal>

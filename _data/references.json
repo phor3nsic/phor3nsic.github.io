@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "updated_on": "2026-12-28",
+  "entries": [
+    {
+      "id": "intigriti-root-chief-2026",
+      "title": "R007 Ch13f · quarterly program leaderboard",
+      "category": "recognition",
+      "publisher": "Intigriti",
+      "url": "https://app.intigriti.com/profile/phor3nsic",
+      "published_on": "2026-07-01",
+      "verified_on": "2026-12-28",
+      "summary": "Achievement for reaching first place on a program’s quarterly leaderboard, recorded on my public researcher profile.",
+      "evidence_url": "https://app.intigriti.com/profile/phor3nsic",
+      "tags": [
+        "Bug bounty",
+        "Program leaderboard"
+      ],
+      "location": {
+        "country_code": "BE",
+        "country": "Belgium",
+        "label": "Intigriti · Antwerp",
+        "lat": 51.22,
+        "lon": 4.4,
+        "source_url": "https://www.intigriti.com/contact"
+      }
+    },
+    {
+      "id": "portswigger-top10-2024-nomination",
+      "title": "Another vision for SSRF · Top 10 nominations",
+      "category": "recognition",
+      "publisher": "PortSwigger Research",
+      "url": "https://portswigger.net/research/top-10-web-hacking-techniques-of-2024-nominations-open",
+      "published_on": "2025-01-08",
+      "verified_on": "2026-12-28",
+      "summary": "Included in the community nominations for the Top 10 Web Hacking Techniques of 2024.",
+      "evidence_url": "https://portswigger.net/research/top-10-web-hacking-techniques-of-2024-nominations-open",
+      "tags": [
+        "SSRF",
+        "Community nomination",
+        "2024"
+      ],
+      "location": {
+        "country_code": "GB",
+        "country": "United Kingdom",
+        "label": "PortSwigger · Knutsford",
+        "lat": 53.3,
+        "lon": -2.37,
+        "source_url": "https://portswigger.net/about/contact"
+      }
+    },
+    {
+      "id": "cve-2021-40822",
+      "title": "CVE-2021-40822 · GeoServer",
+      "category": "cve",
+      "publisher": "NIST / NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-40822",
+      "published_on": "2022-05-01",
+      "verified_on": "2026-12-28",
+      "summary": "Public vulnerability record for GeoServer, included in my research archive.",
+      "evidence_url": "https://wallesonmoura.com.br/about/",
+      "tags": [
+        "CVE-2021-40822",
+        "GeoServer"
+      ],
+      "location": {
+        "country_code": "US",
+        "country": "United States",
+        "label": "NIST · Gaithersburg",
+        "lat": 39.14,
+        "lon": -77.22,
+        "source_url": "https://www.nist.gov/about-nist/visit"
+      }
+    },
+    {
+      "id": "cve-2020-7953",
+      "title": "CVE-2020-7953 · OpServices OpMon",
+      "category": "cve",
+      "publisher": "NIST / NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-7953",
+      "published_on": "2020-02-06",
+      "verified_on": "2026-12-28",
+      "summary": "Public vulnerability record for OpServices OpMon, included in my research archive.",
+      "evidence_url": "https://wallesonmoura.com.br/about/",
+      "tags": [
+        "CVE-2020-7953",
+        "OpServices OpMon"
+      ],
+      "location": {
+        "country_code": "US",
+        "country": "United States",
+        "label": "NIST · Gaithersburg",
+        "lat": 39.14,
+        "lon": -77.22,
+        "source_url": "https://www.nist.gov/about-nist/visit"
+      }
+    },
+    {
+      "id": "cve-2020-7954",
+      "title": "CVE-2020-7954 · OpServices OpMon",
+      "category": "cve",
+      "publisher": "NIST / NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-7954",
+      "published_on": "2020-02-06",
+      "verified_on": "2026-12-28",
+      "summary": "Public vulnerability record for OpServices OpMon, included in my research archive.",
+      "evidence_url": "https://wallesonmoura.com.br/about/",
+      "tags": [
+        "CVE-2020-7954",
+        "OpServices OpMon"
+      ],
+      "location": {
+        "country_code": "US",
+        "country": "United States",
+        "label": "NIST · Gaithersburg",
+        "lat": 39.14,
+        "lon": -77.22,
+        "source_url": "https://www.nist.gov/about-nist/visit"
+      }
+    },
+    {
+      "id": "cve-2020-8636",
+      "title": "CVE-2020-8636 · OpServices OpMon",
+      "category": "cve",
+      "publisher": "NIST / NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-8636",
+      "published_on": "2020-02-06",
+      "verified_on": "2026-12-28",
+      "summary": "Public vulnerability record for OpServices OpMon, included in my research archive.",
+      "evidence_url": "https://wallesonmoura.com.br/about/",
+      "tags": [
+        "CVE-2020-8636",
+        "OpServices OpMon"
+      ],
+      "location": {
+        "country_code": "US",
+        "country": "United States",
+        "label": "NIST · Gaithersburg",
+        "lat": 39.14,
+        "lon": -77.22,
+        "source_url": "https://www.nist.gov/about-nist/visit"
+      }
+    },
+    {
+      "id": "cve-2020-5841",
+      "title": "CVE-2020-5841 · OpServices OpMon",
+      "category": "cve",
+      "publisher": "NIST / NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-5841",
+      "published_on": "2020-01-07",
+      "verified_on": "2026-12-28",
+      "summary": "Public vulnerability record for OpServices OpMon, included in my research archive.",
+      "evidence_url": "https://wallesonmoura.com.br/about/",
+      "tags": [
+        "CVE-2020-5841",
+        "OpServices OpMon"
+      ],
+      "location": {
+        "country_code": "US",
+        "country": "United States",
+        "label": "NIST · Gaithersburg",
+        "lat": 39.14,
+        "lon": -77.22,
+        "source_url": "https://www.nist.gov/about-nist/visit"
+      }
+    },
+    {
+      "id": "nickguitar-nasa-research-citation",
+      "title": "GeoServer research cited in a NASA write-up",
+      "category": "mention",
+      "publisher": "Nickguitar · Medium",
+      "url": "https://nickguitar.medium.com/hacking-nasa-critical-ssrf-subdomain-takeover-xss-699be0ce3c06",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "An independent write-up credits Walleson Moura (phor3nsic) for the discovery of CVE-2021-40822.",
+      "evidence_url": "https://nickguitar.medium.com/hacking-nasa-critical-ssrf-subdomain-takeover-xss-699be0ce3c06",
+      "tags": [
+        "Research citation",
+        "GeoServer",
+        "CVE-2021-40822"
+      ],
+      "location": null
+    }
+  ]
+}
