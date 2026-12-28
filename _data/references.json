@@ -3,6 +3,38 @@
   "updated_on": "2026-12-28",
   "entries": [
     {
+      "id": "eye-security-geoserver",
+      "title": "Unauthenticated remote code execution vulnerability in GeoServer",
+      "category": "research",
+      "publisher": "Eye Security",
+      "url": "https://labs.eye.security/unauthenticated-remote-code-execution-vulnerability-in-geoserver/",
+      "published_on": "2026-11-24",
+      "verified_on": "2026-12-28",
+      "summary": "Niels Teusink links to my GeoServer research in an independent technical publication.",
+      "evidence_url": "https://labs.eye.security/unauthenticated-remote-code-execution-vulnerability-in-geoserver/",
+      "tags": [
+        "GeoServer",
+        "Research citation"
+      ],
+      "location": null
+    },
+    {
+      "id": "cryptocat-geoserver",
+      "title": "GeoServer Pre-Authentication RCE via WFS and HSQLDB",
+      "category": "research",
+      "publisher": "CryptoCat",
+      "url": "https://cryptocat.me/blog/research/analysis/geoserver_preauth_rce/",
+      "published_on": "2026-11-23",
+      "verified_on": "2026-12-28",
+      "summary": "The research article explicitly names Walleson Moura and links to my GeoServer XXE-to-RCE article in its references.",
+      "evidence_url": "https://cryptocat.me/blog/research/analysis/geoserver_preauth_rce/",
+      "tags": [
+        "GeoServer",
+        "Research citation"
+      ],
+      "location": null
+    },
+    {
       "id": "intigriti-root-chief-2026",
       "title": "R007 Ch13f · quarterly program leaderboard",
       "category": "recognition",
@@ -24,6 +56,22 @@
         "lon": 4.4,
         "source_url": "https://www.intigriti.com/contact"
       }
+    },
+    {
+      "id": "hacktricks-iframe-1807",
+      "title": "Iframe Sandbox Trick",
+      "category": "research",
+      "publisher": "HackTricks",
+      "url": "https://github.com/HackTricks-wiki/hacktricks/pull/1807",
+      "published_on": "2026-01-25",
+      "verified_on": "2026-12-28",
+      "summary": "An automated documentation contribution citing my research was merged into HackTricks on February 13, 2026.",
+      "evidence_url": "https://github.com/HackTricks-wiki/hacktricks/pull/1807",
+      "tags": [
+        "Clickjacking",
+        "Browser security"
+      ],
+      "location": null
     },
     {
       "id": "portswigger-top10-2024-nomination",
@@ -50,6 +98,60 @@
       }
     },
     {
+      "id": "nuclei-template-7656",
+      "title": "GeoServer template correction",
+      "category": "research",
+      "publisher": "ProjectDiscovery",
+      "url": "https://github.com/projectdiscovery/nuclei-templates/pull/7656",
+      "published_on": "2023-07-10",
+      "verified_on": "2026-12-28",
+      "summary": "The merged correction cites my CVE-2021-40822 research and uses my vulnerable lab for validation.",
+      "evidence_url": "https://github.com/projectdiscovery/nuclei-templates/pull/7656",
+      "tags": [
+        "CVE-2021-40822",
+        "Nuclei"
+      ],
+      "location": null
+    },
+    {
+      "id": "casaos-930",
+      "title": "Responsible disclosure discussion",
+      "category": "mention",
+      "publisher": "CasaOS",
+      "url": "https://github.com/IceWhaleTech/CasaOS/issues/930",
+      "published_on": "2023-03-02",
+      "verified_on": "2026-12-28",
+      "summary": "A third-party disclosure coordinator identifies phor3nsic as the researcher who found a potential issue.",
+      "evidence_url": "https://github.com/IceWhaleTech/CasaOS/issues/930",
+      "tags": [
+        "Responsible disclosure"
+      ],
+      "location": null
+    },
+    {
+      "id": "intigriti-bug-bytes-174",
+      "title": "Another vision for SSRF · Bug Bytes #174",
+      "category": "mention",
+      "publisher": "Intigriti",
+      "url": "https://www.intigriti.com/researchers/blog/bug-bytes/bug-bytes-174-from-0-bounties-to-150k-hacker-summer-school-how-to-hack-apache-pinot",
+      "published_on": "2022-06-15",
+      "verified_on": "2026-12-28",
+      "summary": "The newsletter lists my SSRF article among its bug bounty writeups.",
+      "evidence_url": "https://www.intigriti.com/researchers/blog/bug-bytes/bug-bytes-174-from-0-bounties-to-150k-hacker-summer-school-how-to-hack-apache-pinot",
+      "tags": [
+        "SSRF",
+        "Newsletter"
+      ],
+      "location": {
+        "country_code": "BE",
+        "country": "Belgium",
+        "label": "Intigriti · Antwerp",
+        "lat": 51.22,
+        "lon": 4.4,
+        "source_url": "https://www.intigriti.com/contact"
+      }
+    },
+    {
       "id": "cve-2021-40822",
       "title": "CVE-2021-40822 · GeoServer",
       "category": "cve",
@@ -73,17 +175,40 @@
       }
     },
     {
-      "id": "cve-2020-7953",
-      "title": "CVE-2020-7953 · OpServices OpMon",
+      "id": "intigriti-bug-bytes-126",
+      "title": "Object Injection to SQL Injection · Bug Bytes #126",
+      "category": "mention",
+      "publisher": "Intigriti",
+      "url": "https://www.intigriti.com/researchers/blog/bug-bytes/bug-bytes-126-xss-in-aws-exotic-python-rce-vectors-zseanos-methodology",
+      "published_on": "2021-06-09",
+      "verified_on": "2026-12-28",
+      "summary": "The newsletter links to my article in its intermediate-to-advanced tutorials section.",
+      "evidence_url": "https://www.intigriti.com/researchers/blog/bug-bytes/bug-bytes-126-xss-in-aws-exotic-python-rce-vectors-zseanos-methodology",
+      "tags": [
+        "SQL injection",
+        "Newsletter"
+      ],
+      "location": {
+        "country_code": "BE",
+        "country": "Belgium",
+        "label": "Intigriti · Antwerp",
+        "lat": 51.22,
+        "lon": 4.4,
+        "source_url": "https://www.intigriti.com/contact"
+      }
+    },
+    {
+      "id": "cve-2020-8636",
+      "title": "CVE-2020-8636 · OpServices OpMon",
       "category": "cve",
       "publisher": "NIST / NVD",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-7953",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-8636",
       "published_on": "2020-02-06",
       "verified_on": "2026-12-28",
       "summary": "Public vulnerability record for OpServices OpMon, included in my research archive.",
       "evidence_url": "https://wallesonmoura.com.br/about/",
       "tags": [
-        "CVE-2020-7953",
+        "CVE-2020-8636",
         "OpServices OpMon"
       ],
       "location": {
@@ -119,17 +244,17 @@
       }
     },
     {
-      "id": "cve-2020-8636",
-      "title": "CVE-2020-8636 · OpServices OpMon",
+      "id": "cve-2020-7953",
+      "title": "CVE-2020-7953 · OpServices OpMon",
       "category": "cve",
       "publisher": "NIST / NVD",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-8636",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-7953",
       "published_on": "2020-02-06",
       "verified_on": "2026-12-28",
       "summary": "Public vulnerability record for OpServices OpMon, included in my research archive.",
       "evidence_url": "https://wallesonmoura.com.br/about/",
       "tags": [
-        "CVE-2020-8636",
+        "CVE-2020-7953",
         "OpServices OpMon"
       ],
       "location": {
@@ -165,6 +290,22 @@
       }
     },
     {
+      "id": "telekom-ssrf",
+      "title": "Security acknowledgments · SSRF",
+      "category": "recognition",
+      "publisher": "Deutsche Telekom",
+      "url": "https://www.telekom.com/data-privacy-and-security/acknowledgments",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The official acknowledgments page credits phor3nsic for reporting SSRF and links to my historical X handle.",
+      "evidence_url": "https://www.telekom.com/data-privacy-and-security/acknowledgments",
+      "tags": [
+        "SSRF",
+        "Responsible disclosure"
+      ],
+      "location": null
+    },
+    {
       "id": "nickguitar-nasa-research-citation",
       "title": "GeoServer research cited in a NASA write-up",
       "category": "mention",
@@ -178,6 +319,22 @@
         "Research citation",
         "GeoServer",
         "CVE-2021-40822"
+      ],
+      "location": null
+    },
+    {
+      "id": "mozilla-bug-1830519",
+      "title": "Iframe sandbox authentication dialog discussion",
+      "category": "research",
+      "publisher": "Mozilla Bugzilla",
+      "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1830519",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "Public browser-security discussion on my report, involving Mozilla contributors. The report remains open in the consulted record.",
+      "evidence_url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1830519",
+      "tags": [
+        "Browser security",
+        "Responsible disclosure"
       ],
       "location": null
     }
