@@ -169,6 +169,22 @@
       }
     },
     {
+      "id": "xianzhi-nasa-translation",
+      "title": "NASA security write-up · Chinese translation",
+      "category": "mention",
+      "publisher": "Xianzhi Security Community",
+      "url": "https://xz.aliyun.com/news/14253",
+      "published_on": "2024-06-07",
+      "verified_on": "2026-12-28",
+      "summary": "A Chinese translation by 朝闻道 of Nickguitar's write-up explicitly credits Walleson Moura (phor3nsic) with the discovery of CVE-2021-40822. This is secondary coverage, not institutional recognition by Alibaba.",
+      "evidence_url": "https://xz.aliyun.com/news/14253",
+      "tags": [
+        "Translation",
+        "CVE-2021-40822"
+      ],
+      "location": null
+    },
+    {
       "id": "cnsec-nasa",
       "title": "NASA write-up · Chinese adaptation",
       "category": "mention",
@@ -464,6 +480,22 @@
       }
     },
     {
+      "id": "telegram-iframe-sandbox",
+      "title": "Iframe Sandbox Trick · channel coverage",
+      "category": "mention",
+      "publisher": "The Bug Bounty Hunter",
+      "url": "https://t.me/s/thebugbountyhunter?before=10500",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The public channel links to my January 2026 Iframe Sandbox Trick article. The individual message date and permalink are unconfirmed.",
+      "evidence_url": "https://t.me/s/thebugbountyhunter?before=10500",
+      "tags": [
+        "Browser security",
+        "Social media"
+      ],
+      "location": null
+    },
+    {
       "id": "seeley-geoserver",
       "title": "GeoServer research repost",
       "category": "mention",
@@ -616,6 +648,22 @@
       }
     },
     {
+      "id": "kittysploit-40822",
+      "title": "KittySploit · GeoServer research reference",
+      "category": "mention",
+      "publisher": "KittySploit / Vulners",
+      "url": "https://vulners.com/kittysploit/KS%3ASCANNER-HTTP-CVE_2021_40822_DETECT",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The module's references preserved by Vulners include my original GeoServer article. Independent derivation has not been established.",
+      "evidence_url": "https://vulners.com/kittysploit/KS%3ASCANNER-HTTP-CVE_2021_40822_DETECT",
+      "tags": [
+        "CVE-2021-40822",
+        "Code reference"
+      ],
+      "location": null
+    },
+    {
       "id": "hunt-setup",
       "title": "Hunt-Setup tool integration",
       "category": "mention",
@@ -644,6 +692,22 @@
       "tags": [
         "GeoServer",
         "Aggregation"
+      ],
+      "location": null
+    },
+    {
+      "id": "hackmd-favicon",
+      "title": "Web reconnaissance · favicon tool reference",
+      "category": "mention",
+      "publisher": "HackMD · drpece",
+      "url": "https://hackmd.io/@drpece/reconeixement",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "Catalan educational material lists and links to my favicon_hash_shodan repository.",
+      "evidence_url": "https://hackmd.io/@drpece/reconeixement",
+      "tags": [
+        "Educational reference",
+        "Open source"
       ],
       "location": null
     },
@@ -724,6 +788,22 @@
       "tags": [
         "Research reference",
         "Open source"
+      ],
+      "location": null
+    },
+    {
+      "id": "bounty-atlas-graphql",
+      "title": "GraphQL reconnaissance · source library",
+      "category": "mention",
+      "publisher": "Bounty Atlas · Danube Labs",
+      "url": "https://bugbounty.danubelabs.net/library.html?c=graphql-reconnaissance",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The source library lists phor3nsic/graphqlBrute. The curation method and actual use are unconfirmed.",
+      "evidence_url": "https://bugbounty.danubelabs.net/library.html?c=graphql-reconnaissance",
+      "tags": [
+        "GraphQL",
+        "Tool catalog"
       ],
       "location": null
     },
