@@ -11,25 +11,29 @@
   let category = 'all';
   let country = 'all';
   let entries = [];
+  let entriesById = new Map();
   let locations = [];
+  let matchingCounts = new Map();
+  let matchingTotal = 0;
   let globe = null;
   const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const matches = (card, includeCountry = true) => (
     (category === 'all' || card.dataset.category === category) &&
-    (!includeCountry || country === 'all' || (card.dataset.country || 'unmapped') === country) &&
-    normalize(card.textContent).includes(normalize(search.value.trim()))
+    (!includeCountry || country === 'all' || card.dataset.country === country) &&
+    normalize(`${card.textContent} ${card.dataset.searchTags || ''}`).includes(normalize(search.value.trim()))
   );
-  const visibleEntries = () => entries.filter((entry) => cards.some((card) => card.dataset.referenceId === entry.id && !card.hidden));
+  const visibleEntries = () => cards.filter((card) => !card.hidden).map((card) => entriesById.get(card.dataset.referenceId)).filter(Boolean);
+  const countryCount = (code) => code === 'all' ? matchingTotal : matchingCounts.get(code) || 0;
 
   function updateSignal() {
     const location = locations.find((item) => item.country_code === country);
     const visible = visibleEntries();
     const first = visible[0];
-    root.querySelector('[data-signal-code]').textContent = country === 'all' ? 'WORLD' : country === 'unmapped' ? 'UNMAPPED' : country;
-    root.querySelector('[data-signal-title]').textContent = location ? location.country : country === 'unmapped' ? 'Beyond the map.' : 'Small discoveries. Long echoes.';
+    const publishers = new Set(visible.map((entry) => entry.publisher)).size;
+    root.querySelector('[data-signal-code]').textContent = country === 'all' ? 'WORLD' : country;
+    root.querySelector('[data-signal-title]').textContent = location ? location.country : 'Small discoveries. Long echoes.';
     root.querySelector('[data-signal-description]').textContent = location
-      ? `${visible.length} public ${visible.length === 1 ? 'record' : 'records'} · ${location.label}. Select a source below to follow the trail.`
-      : country === 'unmapped' ? 'Public references with no confirmed source location. Explore their original links in the archive.'
+      ? `${visible.length} public ${visible.length === 1 ? 'record' : 'records'} · ${publishers} publishing ${publishers === 1 ? 'source' : 'sources'}. Explore their original links in the archive.`
       : 'Follow the signals around the globe. Every point connects to a public record of the work.';
     root.querySelector('[data-signal-record]').hidden = !first;
     if (first) {
@@ -40,13 +44,32 @@
   }
 
   function filter() {
+    matchingCounts = new Map();
+    matchingTotal = 0;
+    cards.forEach((card) => {
+      if (!matches(card, false)) return;
+      const code = card.dataset.country;
+      matchingCounts.set(code, (matchingCounts.get(code) || 0) + 1);
+      matchingTotal += 1;
+    });
     let count = 0;
     cards.forEach((card) => { card.hidden = !matches(card); if (!card.hidden) count += 1; });
-    root.querySelector('[data-reference-count]').textContent = `${count} of ${cards.length} ${cards.length === 1 ? 'record' : 'records'}${country !== 'all' ? ` / ${locations.find((item) => item.country_code === country)?.country || 'Unmapped'}` : ''}`;
+    root.querySelector('[data-reference-count]').textContent = `${count} of ${cards.length} ${cards.length === 1 ? 'record' : 'records'}${country !== 'all' ? ` / ${locations.find((item) => item.country_code === country)?.country || country}` : ''}`;
     root.querySelector('[data-reference-empty]').hidden = count !== 0 || cards.length === 0;
     clearButtons.forEach((button) => { button.hidden = category === 'all' && country === 'all' && !search.value; });
     categoryButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
-    countryFilters.querySelectorAll('button').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.country === country)));
+    countryFilters.querySelectorAll('button').forEach((button) => {
+      const code = button.dataset.country;
+      const total = countryCount(code);
+      button.textContent = `${button.dataset.label} / ${String(total).padStart(2, '0')}`;
+      button.dataset.count = String(total);
+      button.disabled = total === 0 && code !== country && code !== 'all';
+      button.setAttribute('aria-pressed', String(code === country));
+    });
+    const origins = { recorded: 0, domain: 0, default: 0 };
+    cards.forEach((card) => { if (matches(card, false)) origins[card.dataset.locationOrigin] += 1; });
+    root.querySelector('[data-map-coverage]').textContent = `${origins.recorded} recorded / ${origins.domain} domain ${origins.domain === 1 ? 'estimate' : 'estimates'} / ${origins.default} USA ${origins.default === 1 ? 'default' : 'defaults'}`;
+    root.querySelector('[data-globe-empty]').hidden = matchingTotal !== 0;
     updateSignal();
     globe?.render();
   }
@@ -148,9 +171,12 @@
       const placed = [];
       markers.forEach(({ location, button, point }) => {
         const [x,y,z] = project(point);
-        const available = cards.some((card) => matches(card, false) && card.dataset.country === location.country_code);
-        button.hidden = z <= 0.06;
-        button.classList.toggle('is-muted', !available);
+        const count = countryCount(location.country_code);
+        const label = `${location.country_code} / ${String(count).padStart(2, '0')}`;
+        if (button.textContent !== label) button.textContent = label;
+        button.dataset.count = String(count);
+        button.setAttribute('aria-label', `${location.country}: ${count} matching ${count === 1 ? 'reference' : 'references'}. Filter archive.`);
+        button.hidden = z <= 0.06 || count === 0;
         button.setAttribute('aria-pressed', String(country === location.country_code));
         if (button.hidden) return;
         let labelX = Math.min(width - 72, Math.max(4, x + 12));
@@ -160,7 +186,7 @@
         placed.push([labelX, labelY]);
         const color = country === location.country_code ? '#ff5a4f' : '#36bfb1';
         context.strokeStyle = color;
-        context.globalAlpha = available ? 0.65 : 0.25;
+        context.globalAlpha = 0.65;
         context.beginPath(); context.moveTo(x, y); context.lineTo(labelX + 4, labelY + 15); context.stroke();
         context.fillStyle = color;
         context.fillRect(Math.round(x) - 3, Math.round(y) - 3, 6, 6);
@@ -239,32 +265,42 @@
     return { render, focus(location) { stop(); longitude = location.lon; latitude = Math.max(-60, Math.min(60, location.lat - 10)); render(); } };
   }
 
-  getJSON(root.dataset.recordsUrl).then(async (data) => {
-    entries = data.entries;
+  async function loadAtlas() {
+    const data = JSON.parse(root.querySelector('[data-reference-data]').textContent);
+    const cardsById = new Map(cards.map((card) => [card.dataset.referenceId, card]));
+    entries = data.entries.map((entry) => {
+      const card = cardsById.get(entry.id);
+      return { ...entry, location: {
+        ...(entry.location || {}), country_code: card.dataset.country, country: card.dataset.countryName,
+        label: card.dataset.locationLabel, lat: Number(card.dataset.lat), lon: Number(card.dataset.lon),
+        origin: card.dataset.locationOrigin
+      } };
+    });
+    entriesById = new Map(entries.map((entry) => [entry.id, entry]));
     const grouped = new Map();
     entries.forEach((entry) => {
-      if (!entry.location) return;
       const code = entry.location.country_code;
       if (!grouped.has(code)) grouped.set(code, { ...entry.location, count: 0 });
       grouped.get(code).count += 1;
     });
     locations = [...grouped.values()].sort((a,b) => a.country.localeCompare(b.country));
-    [{ country_code: 'all', country: 'All locations', count: cards.length }, ...locations,
-      ...(entries.some((entry) => !entry.location) ? [{ country_code: 'unmapped', country: 'Unmapped', count: entries.filter((entry) => !entry.location).length }] : [])
-    ].forEach((location) => {
+    [{ country_code: 'all', country: 'All locations', count: cards.length }, ...locations].forEach((location) => {
       const button = document.createElement('button'); button.type = 'button';
       button.dataset.country = location.country_code;
-      button.textContent = `${location.country} / ${location.count.toString().padStart(2, '0')}`;
+      button.dataset.label = location.country;
       button.addEventListener('click', () => selectCountry(location.country_code));
       countryFilters.appendChild(button);
     });
     countryFilters.hidden = false;
+    root.querySelector('.atlas-coverage').hidden = false;
     filter();
     const land = await getJSON(root.querySelector('[data-globe]').dataset.landUrl);
     globe = createGlobe(land.points);
     root.querySelector('[data-globe-loading]').hidden = true;
     root.querySelector('.globe-toolbar').hidden = false;
-  }).catch(() => {
+  }
+
+  loadAtlas().catch(() => {
     root.querySelector('[data-globe-loading]').textContent = 'The globe is temporarily unavailable. Explore the references below.';
     root.querySelector('[data-globe]').hidden = true;
   });

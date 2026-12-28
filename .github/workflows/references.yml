@@ -4,11 +4,15 @@ on:
   push:
     paths:
       - '_data/references.json'
+      - '_data/reference_countries.json'
+      - 'references.html'
       - 'scripts/**'
       - '.github/workflows/references.yml'
   pull_request:
     paths:
       - '_data/references.json'
+      - '_data/reference_countries.json'
+      - 'references.html'
       - 'scripts/**'
       - '.github/workflows/references.yml'
   workflow_dispatch:

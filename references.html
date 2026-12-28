@@ -7,7 +7,7 @@ description: "An interactive atlas of Walleson Moura's research, public records,
 {% assign records = site.data.references.entries | sort: 'published_on' | reverse %}
 {% assign cves = records | where: 'category', 'cve' %}
 {% assign recognition = records | where: 'category', 'recognition' %}
-<div class="page-shell references-page" data-references data-records-url="{{ '/assets/data/references.json' | relative_url }}">
+<div class="page-shell references-page" data-references>
   <header class="references-hero" data-reveal>
     <div>
       <p class="eyebrow">[ RESEARCH / PUBLIC RECORD ]</p>
@@ -32,6 +32,7 @@ description: "An interactive atlas of Walleson Moura's research, public records,
           <span class="globe-corner globe-corner-tl" aria-hidden="true"></span>
           <span class="globe-corner globe-corner-br" aria-hidden="true"></span>
           <p class="globe-loading" data-globe-loading>Loading the atlas…</p>
+          <p class="globe-empty" data-globe-empty hidden>No references match these filters.<br>Try another category or search.</p>
           <canvas class="pixel-globe" data-globe data-land-url="{{ '/assets/data/globe-land.json' | relative_url }}" tabindex="0" role="img" aria-label="Pixel globe. Drag or use arrow keys to rotate. Use the country buttons to explore references." aria-describedby="globe-help"></canvas>
           <div class="globe-markers" data-globe-markers></div>
           <span class="globe-coordinate" data-globe-coordinate aria-hidden="true">015° N / 025° W</span>
@@ -61,8 +62,11 @@ description: "An interactive atlas of Walleson Moura's research, public records,
           <span><i class="legend-dot" aria-hidden="true"></i> Published reference</span>
           <span><i class="legend-dot is-selected" aria-hidden="true"></i> Selected location</span>
         </div>
-        <p class="atlas-location-note">Points mark the location of the source or publishing organization.</p>
+        <p class="atlas-location-note">Countries use the recorded location, then the country domain (.br → Brazil, .cn → China), then USA as the default. Estimates are labeled in the archive.</p>
       </aside>
+    </div>
+    <div class="atlas-coverage" data-reference-controls hidden>
+      <p data-map-coverage></p>
     </div>
     <div class="atlas-bottomline">
       <div class="country-filters" data-country-filters aria-label="Filter by source location" hidden></div>
@@ -91,18 +95,31 @@ description: "An interactive atlas of Walleson Moura's research, public records,
     </div>
     <div class="reference-list" data-reference-list>
       {% for record in records %}
-      <article class="reference-card" data-reference-id="{{ record.id | escape }}" data-category="{{ record.category | escape }}" data-country="{{ record.location.country_code | escape }}">
+      {% assign source_host = record.url | downcase | split: '://' | last | split: '/' | first | split: '?' | first | split: '#' | first | split: ':' | first %}
+      {% assign source_tld = source_host | split: '.' | last %}
+      {% assign effective_location = record.location %}
+      {% assign location_origin = 'recorded' %}
+      {% unless effective_location %}
+        {% assign effective_location = site.data.reference_countries.countries[source_tld] %}
+        {% assign location_origin = 'domain' %}
+        {% unless effective_location %}
+          {% assign effective_location = site.data.reference_countries.countries.us %}
+          {% assign location_origin = 'default' %}
+        {% endunless %}
+      {% endunless %}
+      <article class="reference-card" data-reference-id="{{ record.id | escape }}" data-category="{{ record.category | escape }}" data-country="{{ effective_location.country_code | escape }}" data-country-name="{{ effective_location.country | escape }}" data-location-label="{{ effective_location.label | escape }}" data-lat="{{ effective_location.lat }}" data-lon="{{ effective_location.lon }}" data-location-origin="{{ location_origin }}" data-search-tags="{{ record.tags | join: ' ' | escape }}">
         <div class="reference-card-meta">
           <span class="reference-badge" data-type="{{ record.category | escape }}">{% case record.category %}{% when 'cve' %}CVE record{% when 'recognition' %}Recognition{% when 'mention' %}Mention{% else %}Research{% endcase %}</span>
           {% if record.published_on %}<time datetime="{{ record.published_on }}">{{ record.published_on | date: '%d.%m.%Y' }}</time>{% else %}<span>Publication date unavailable</span>{% endif %}
         </div>
         <h3><a href="{{ record.url | escape }}" target="_blank" rel="noopener noreferrer">{{ record.title | escape }} <span aria-hidden="true">↗</span></a></h3>
         <p>{{ record.summary | escape }}</p>
-        <div class="reference-card-footer"><span>{{ record.publisher | escape }}{% if record.location %}<span class="reference-source-country"> / {{ record.location.country | escape }}</span>{% endif %}</span><a href="{{ record.evidence_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="View evidence for {{ record.title | escape }}">Evidence ↗</a></div>
+        <div class="reference-card-footer"><span>{{ record.publisher | escape }}<span class="reference-source-country"> / {{ effective_location.country | escape }}{% if location_origin == 'domain' %} <span class="reference-origin" title="Estimated from the .{{ source_tld | escape }} country domain">· domain estimate</span>{% elsif location_origin == 'default' %} <span class="reference-origin" title="USA default: no recorded location or recognized country domain">· USA default</span>{% endif %}</span></span><a href="{{ record.evidence_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="View evidence for {{ record.title | escape }}">Evidence ↗</a></div>
       </article>
       {% endfor %}
     </div>
     <div class="reference-empty" data-reference-empty hidden><span aria-hidden="true">[ ∅ ]</span><h3>No signals here yet.</h3><p>Try another search, category, or source location.</p><button class="button" type="button" data-reference-clear>Reset filters ↺</button></div>
     {% if records.size == 0 %}<p class="archive-note">The first references will appear here as the archive grows.</p>{% endif %}
   </section>
+  <script type="application/json" data-reference-data>{{ site.data.references | jsonify | replace: '<', '\u003c' }}</script>
 </div>

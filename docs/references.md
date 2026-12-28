@@ -1,12 +1,18 @@
 # Acervo de pesquisas, referências e reconhecimentos
 
-A página `/references/` usa o tema do site, um globo pixelado interativo e uma lista de registros com busca e filtros. O globo mostra a localização da **fonte ou organização publicadora**, registrada com evidência. Uma referência sem localização confirmada continua no acervo, em “Unmapped”. A página permanece legível sem JavaScript.
+A página `/references/` usa o tema do site, um globo pixelado interativo e uma lista de registros com busca e filtros. O globo agrupa os registros pelo país da **fonte ou organização publicadora**. A página permanece legível sem JavaScript.
+
+A regra de localização é: `location` preenchida tem prioridade; caso contrário, o domínio do link determina uma estimativa de país (`.br` → Brazil, `.cn` → China, `.co.uk` → United Kingdom); sem correspondência, o padrão é USA. As estimativas e o padrão aparecem identificados nos cards. Domínios de país usados também como domínios genéricos seguem a mesma regra: por exemplo, `.me` é associado a Montenegro. Isso representa uma inferência pelo domínio, sem afirmar a localização física do autor.
 
 O acervo inicial tem oito registros: cinco CVEs já citados no About, uma indicação na PortSwigger, um reconhecimento registrado no perfil da Intigriti e uma citação independente no Medium. A indicação da PortSwigger é identificada como indicação da comunidade, sem afirmar que ganhou o Top 10. Este é o ponto de partida do acervo, não uma varredura histórica completa.
 
 ## Onde salvar os resultados
 
 Use o próprio repositório `phor3nsic/phor3nsic.github.io`. O arquivo `_data/references.json` é a fonte única. O Jekyll gera tanto os cards quanto `assets/data/references.json` a partir dele; não edite a cópia gerada. Não é necessário banco de dados.
+
+O globo lê os dados incorporados ao HTML no mesmo build dos cards, evitando que uma cópia JSON antiga em cache gere divergências. O JSON público continua disponível para integrações. Os arquivos de estilo e JavaScript da página têm uma versão por build.
+
+Os marcadores e os botões de país acompanham a categoria e a busca; selecionar um país filtra os cards. A linha de cobertura distingue localizações preenchidas, estimadas pelo domínio e atribuídas ao padrão USA. O painel de um país conta as fontes que correspondem aos filtros atuais, mesmo quando elas ficam em cidades diferentes. A resolução acontece no build do Jekyll e o globo lê os mesmos países dos cards, sem depender de um serviço de geolocalização ou de outro JSON em cache.
 
 Cada entrada usa estes campos. Este é um exemplo de formato; não publique como uma referência real:
 
@@ -35,7 +41,7 @@ Cada entrada usa estes campos. Este é um exemplo de formato; não publique como
 - `published_on`: data real da publicação em `YYYY-MM-DD`, ou `null` se desconhecida.
 - `verified_on`: data em que a fonte e a atribuição foram conferidas. Use a data da execução real.
 - `evidence_url`: página pública que sustenta a atribuição ou o reconhecimento. Pode ser a própria fonte.
-- `location`: `null` quando desconhecida. Quando confirmada, use `{ "country_code": "GB", "country": "United Kingdom", "label": "PortSwigger · Knutsford", "lat": 53.3, "lon": -2.37, "source_url": "https://portswigger.net/about/contact" }`. A localização é da fonte, sem inferir localização por idioma, domínio ou pelo alvo da pesquisa.
+- `location`: `null` quando desconhecida; nesse caso, a página aplica a inferência pelo domínio e o padrão USA. Quando confirmada, use `{ "country_code": "GB", "country": "United Kingdom", "label": "PortSwigger · Knutsford", "lat": 53.3, "lon": -2.37, "source_url": "https://portswigger.net/about/contact" }`. Esse campo guarda a localização preenchida com evidência; as estimativas visuais não são gravadas nele como se fossem confirmadas.
 
 Os textos da interface e dos registros seguem o inglês já utilizado no site.
 
@@ -93,4 +99,10 @@ jekyll build
 jekyll serve
 ```
 
+Os testes Python verificam também a tabela de países. Quando o Jekyll está disponível, compilam registros de exemplo para conferir `.br`, `.cn`, subdomínios, precedência da localização preenchida, domínio desconhecido e padrão USA.
+
+Com o pacote npm Playwright e o Chromium disponíveis no ambiente de desenvolvimento, rode `node scripts/test_reference_atlas.cjs http://127.0.0.1:4000/references/` contra o site local. A verificação cobre contadores do globo, filtros, dados do mesmo build, origens inferidas e telas menores.
+
 O globo usa Canvas 2D sem biblioteca externa, com rotação por arraste ou setas do teclado, zoom, pausa e seleção de fontes. A animação respeita redução de movimento e pausa fora da tela. Os pontos terrestres ficam em `assets/data/globe-land.json`, derivados do mapa de terras 1:110m da [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), de domínio público. O campo `source` nesse JSON identifica o arquivo original.
+
+A tabela `_data/reference_countries.json` associa domínios de país a nomes e coordenadas representativas, derivadas dos pontos de rótulo da Natural Earth 1:50m. O alias `.uk` usa o código GB. Nomes e coordenadas representativos servem à visualização do país, não à localização exata do site.

@@ -14,14 +14,29 @@ from references import ARCHIVE, merge, validate_archive, validate_entries
 
 class ReferenceImportTests(unittest.TestCase):
     def setUp(self):
-        self.archive = json.loads(ARCHIVE.read_text(encoding='utf-8'))
-        self.entry = deepcopy(self.archive['entries'][0])
+        self.entry = {
+            'id': 'sample-reference', 'title': 'Sample public reference', 'category': 'research',
+            'publisher': 'Example publisher', 'url': 'https://example.org/research',
+            'published_on': '2025-01-01', 'verified_on': '2025-01-02', 'summary': 'A verified reference.',
+            'evidence_url': 'https://example.org/research', 'tags': ['Research'],
+            'location': {'country_code': 'GB', 'country': 'United Kingdom', 'label': 'Example publisher',
+                         'lat': 53.3, 'lon': -2.37, 'source_url': 'https://example.org/contact'}
+        }
+        self.archive = {'version': 1, 'updated_on': '2025-01-02', 'entries': [deepcopy(self.entry),
+                        {**self.entry, 'id': 'sample-unmapped', 'url': 'https://example.org/unmapped', 'location': None}]}
 
     def new_entry(self):
         return {**self.entry, 'id': 'new-public-citation', 'url': 'https://example.org/citation', 'location': None}
 
     def test_checked_in_archive_is_valid(self):
-        validate_archive(self.archive)
+        validate_archive(json.loads(ARCHIVE.read_text(encoding='utf-8')))
+
+    def test_unmapped_first_record_does_not_break_updates(self):
+        self.archive['entries'].reverse()
+        updated = {**self.entry, 'summary': 'Updated public reference.'}
+        result = merge(self.archive, [updated])
+        self.assertEqual(len(result['entries']), 2)
+        self.assertIn(updated, result['entries'])
 
     def test_import_preserves_existing_records(self):
         result = merge(self.archive, [self.new_entry()])
