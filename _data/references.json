@@ -3,6 +3,54 @@
   "updated_on": "2026-12-28",
   "entries": [
     {
+      "id": "crowsnest-geoserver",
+      "title": "Crow's Nest · November 30, 2026",
+      "category": "mention",
+      "publisher": "Black Lantern Security",
+      "url": "https://github.com/blacklanternsecurity/crowsnest/blob/ce9b08189601edf234b6a6e1c6ee09d5ec611c4d/content/posts/crows-nest-2026-11-30.md",
+      "published_on": "2026-11-30",
+      "verified_on": "2026-12-28",
+      "summary": "The newsletter links to my website in its GeoServer coverage; the accompanying attribution appears inconsistent.",
+      "evidence_url": "https://github.com/blacklanternsecurity/crowsnest/blob/ce9b08189601edf234b6a6e1c6ee09d5ec611c4d/content/posts/crows-nest-2026-11-30.md",
+      "tags": [
+        "Research reference",
+        "Open source"
+      ],
+      "location": null
+    },
+    {
+      "id": "packetstorm-geoserver",
+      "title": "GeoServer research · Packet Storm record",
+      "category": "mention",
+      "publisher": "Packet Storm / Vulners",
+      "url": "https://vulners.com/packetstorm/PACKETSTORM%3A243702",
+      "published_on": "2026-11-26",
+      "verified_on": "2026-12-28",
+      "summary": "The mirrored Packet Storm record attributes the GeoServer research to phor3nsic.",
+      "evidence_url": "https://vulners.com/packetstorm/PACKETSTORM%3A243702",
+      "tags": [
+        "Aggregation",
+        "GeoServer"
+      ],
+      "location": null
+    },
+    {
+      "id": "vulners-geoserver",
+      "title": "GeoServer research database entry",
+      "category": "mention",
+      "publisher": "Vulners",
+      "url": "https://vulners.com/githubexploit/D63BD78A-D4F0-5422-921A-FB67C3517306",
+      "published_on": "2026-11-25",
+      "verified_on": "2026-12-28",
+      "summary": "The automated vulnerability database attributes the indexed research to phor3nsic.",
+      "evidence_url": "https://vulners.com/githubexploit/D63BD78A-D4F0-5422-921A-FB67C3517306",
+      "tags": [
+        "Aggregation",
+        "GeoServer"
+      ],
+      "location": null
+    },
+    {
       "id": "eye-security-geoserver",
       "title": "Unauthenticated remote code execution vulnerability in GeoServer",
       "category": "research",
@@ -24,6 +72,22 @@
         "lon": 4.3,
         "source_url": "https://eye.security/contact/"
       }
+    },
+    {
+      "id": "geoserver-advisory-53607",
+      "title": "CVE-2025-53607 · GeoServer advisory",
+      "category": "cve",
+      "publisher": "GeoServer",
+      "url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-cggp-wx63-hrxr",
+      "published_on": "2026-11-23",
+      "verified_on": "2026-12-28",
+      "summary": "Official advisory credits phor3nsic among the reporters.",
+      "evidence_url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-cggp-wx63-hrxr",
+      "tags": [
+        "GeoServer",
+        "CVE-2025-53607"
+      ],
+      "location": null
     },
     {
       "id": "cryptocat-geoserver",
@@ -103,6 +167,22 @@
         "lon": -2.37,
         "source_url": "https://portswigger.net/about/contact"
       }
+    },
+    {
+      "id": "cnsec-nasa",
+      "title": "NASA write-up · Chinese adaptation",
+      "category": "mention",
+      "publisher": "CN-SEC",
+      "url": "https://cn-sec.com/archives/2807971.html",
+      "published_on": "2024-06-03",
+      "verified_on": "2026-12-28",
+      "summary": "Chinese adaptation of Nickguitar's write-up names Walleson Moura as the discoverer of CVE-2021-40822.",
+      "evidence_url": "https://cn-sec.com/archives/2807971.html",
+      "tags": [
+        "Translation",
+        "CVE-2021-40822"
+      ],
+      "location": null
     },
     {
       "id": "bbot-948",
@@ -329,6 +409,38 @@
       }
     },
     {
+      "id": "webhacklist-geoserver",
+      "title": "GeoServer research archive",
+      "category": "mention",
+      "publisher": "WebHackList",
+      "url": "https://github.com/irsdl/webhacklist/blob/a16ebf5835ea0aa9f7a15c22452dabccca68362b/archived-references/md/2026-ai/phor3nsic-geoserver-unauthenticated-xxe-rce.md",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "An AI-processed technical archive links to my GeoServer article.",
+      "evidence_url": "https://github.com/irsdl/webhacklist/blob/a16ebf5835ea0aa9f7a15c22452dabccca68362b/archived-references/md/2026-ai/phor3nsic-geoserver-unauthenticated-xxe-rce.md",
+      "tags": [
+        "Research reference",
+        "Open source"
+      ],
+      "location": null
+    },
+    {
+      "id": "vulncheck-geoserver",
+      "title": "GeoServer vulnerability research index",
+      "category": "mention",
+      "publisher": "VulnCheck",
+      "url": "https://research.vulncheck.com/reserved-but-exploited/",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The vulnerability research index links to my repository for CVE-2025-53607; this is cataloging rather than an award.",
+      "evidence_url": "https://research.vulncheck.com/reserved-but-exploited/",
+      "tags": [
+        "Aggregation",
+        "GeoServer"
+      ],
+      "location": null
+    },
+    {
       "id": "telekom-ssrf",
       "title": "Security acknowledgments · SSRF",
       "category": "recognition",
@@ -352,6 +464,22 @@
       }
     },
     {
+      "id": "seeley-geoserver",
+      "title": "GeoServer research repost",
+      "category": "mention",
+      "publisher": "Steven Seeley",
+      "url": "https://x.com/steventseeley",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "A public mirror of the account's reposts shows my GeoServer research announcement.",
+      "evidence_url": "https://www.teapawt.net/steventseeley/reposts",
+      "tags": [
+        "Social media",
+        "GeoServer"
+      ],
+      "location": null
+    },
+    {
       "id": "salesforce-2024",
       "title": "2024 Bug Bounty Researchers",
       "category": "recognition",
@@ -364,6 +492,22 @@
       "tags": [
         "Bug bounty",
         "2024"
+      ],
+      "location": null
+    },
+    {
+      "id": "riramar-cheatsheet",
+      "title": "Web Attack Cheat Sheet",
+      "category": "mention",
+      "publisher": "riramar",
+      "url": "https://github.com/riramar/Web-Attack-Cheat-Sheet/blob/8232854320cac46b8e9272c1cc3c33f12a2549ab/README.md",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The cheat sheet links to my reconnaissance tool.",
+      "evidence_url": "https://github.com/riramar/Web-Attack-Cheat-Sheet/blob/8232854320cac46b8e9272c1cc3c33f12a2549ab/README.md",
+      "tags": [
+        "Research reference",
+        "Open source"
       ],
       "location": null
     },
@@ -396,6 +540,22 @@
       "tags": [
         "Open source",
         "Tool reference"
+      ],
+      "location": null
+    },
+    {
+      "id": "openclaw-scanner",
+      "title": "OpenClaw Scanner research log",
+      "category": "mention",
+      "publisher": "OpenClaw Scanner",
+      "url": "https://github.com/MahdiHedhli/openclaw_scanner/blob/622652f6d0e8efdca115f0515502a8460c75e90e/research/research_log.md",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The research log references my tool.",
+      "evidence_url": "https://github.com/MahdiHedhli/openclaw_scanner/blob/622652f6d0e8efdca115f0515502a8460c75e90e/research/research_log.md",
+      "tags": [
+        "Research reference",
+        "Open source"
       ],
       "location": null
     },
@@ -456,6 +616,22 @@
       }
     },
     {
+      "id": "hunt-setup",
+      "title": "Hunt-Setup tool integration",
+      "category": "mention",
+      "publisher": "Hunt-Setup",
+      "url": "https://github.com/jamaledim/Hunt-Setup/blob/ba6560f27abb29d365be75b39c7415e7c5f08c6c/setup.sh",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The setup script includes my favicon_hash_shodan tool.",
+      "evidence_url": "https://github.com/jamaledim/Hunt-Setup/blob/ba6560f27abb29d365be75b39c7415e7c5f08c6c/setup.sh",
+      "tags": [
+        "Research reference",
+        "Open source"
+      ],
+      "location": null
+    },
+    {
       "id": "hify-geoserver",
       "title": "GeoServer research coverage",
       "category": "mention",
@@ -468,6 +644,22 @@
       "tags": [
         "GeoServer",
         "Aggregation"
+      ],
+      "location": null
+    },
+    {
+      "id": "feedly-geoserver",
+      "title": "GeoServer vulnerability monitoring",
+      "category": "mention",
+      "publisher": "Feedly",
+      "url": "https://feedly.com/cve/CVE-2025-53607",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The vulnerability monitoring page links to my public research repository.",
+      "evidence_url": "https://feedly.com/cve/CVE-2025-53607",
+      "tags": [
+        "Aggregation",
+        "GeoServer"
       ],
       "location": null
     },
@@ -516,6 +708,70 @@
       "tags": [
         "SSRF",
         "Automated summary"
+      ],
+      "location": null
+    },
+    {
+      "id": "bountyhound-favicon",
+      "title": "BountyHound tool catalog",
+      "category": "mention",
+      "publisher": "BountyHound",
+      "url": "https://github.com/iamthefrogy/BountyHound/blob/c26283e5bd4ae8a008b90cd051183ce90c5f4ff6/README.md",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The tool catalog lists my favicon_hash_shodan repository.",
+      "evidence_url": "https://github.com/iamthefrogy/BountyHound/blob/c26283e5bd4ae8a008b90cd051183ce90c5f4ff6/README.md",
+      "tags": [
+        "Research reference",
+        "Open source"
+      ],
+      "location": null
+    },
+    {
+      "id": "awesome-ip-search",
+      "title": "Awesome IP Search Engines",
+      "category": "mention",
+      "publisher": "CyberDetective",
+      "url": "https://github.com/cipher387/awesome-ip-search-engines/blob/main/README.md",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The curated list links to my favicon_hash_shodan tool.",
+      "evidence_url": "https://github.com/cipher387/awesome-ip-search-engines/blob/main/README.md",
+      "tags": [
+        "Research reference",
+        "Open source"
+      ],
+      "location": null
+    },
+    {
+      "id": "ai-agent-graphql",
+      "title": "AI agent resource index",
+      "category": "mention",
+      "publisher": "Bug Bounty Cybersecurity AI Agent Resources",
+      "url": "https://github.com/FiredMosquito831/bugbounty-cybersec-ai-agent-resources/blob/1ef1eb31a5f09615cfa638a640b3a9e58465affa/repertoire/00_REPERTOIRE_INDEX.md",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The resource index catalogs my graphqlBrute tool.",
+      "evidence_url": "https://github.com/FiredMosquito831/bugbounty-cybersec-ai-agent-resources/blob/1ef1eb31a5f09615cfa638a640b3a9e58465affa/repertoire/00_REPERTOIRE_INDEX.md",
+      "tags": [
+        "Research reference",
+        "Open source"
+      ],
+      "location": null
+    },
+    {
+      "id": "afrog-40822",
+      "title": "Afrog template research reference",
+      "category": "mention",
+      "publisher": "Afrog",
+      "url": "https://github.com/zan8in/afrog/blob/89edd28f3b84d60e0efe6e82ae905f934b96130c/pocs/afrog-pocs/CVE/2021/CVE-2021-40822.yaml",
+      "published_on": null,
+      "verified_on": "2026-12-28",
+      "summary": "The template cites my GeoServer research; the reference may be inherited from Nuclei.",
+      "evidence_url": "https://github.com/zan8in/afrog/blob/89edd28f3b84d60e0efe6e82ae905f934b96130c/pocs/afrog-pocs/CVE/2021/CVE-2021-40822.yaml",
+      "tags": [
+        "Research reference",
+        "Open source"
       ],
       "location": null
     }
